@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
+import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
@@ -44,19 +45,36 @@ function ProjectRoute() {
 export default function App() {
   return (
     <Routes>
+      {/* Public routes */}
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
       <Route path="/register" element={<PublicRoute><RegisterPage /></PublicRoute>} />
       <Route path="/github/callback" element={<PrivateRoute><GitHubCallback /></PrivateRoute>} />
 
-      <Route path="/" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
-        <Route index element={<DashboardPage />} />
+      {/* Private routes with AppLayout */}
+      <Route path="/app" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
+        <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="groups" element={<AdminRoute><GroupsPage /></AdminRoute>} />
         <Route path="projects/:id" element={<ProjectRoute />} />
       </Route>
 
+      {/* Legacy routes for backward compatibility */}
+      <Route path="/dashboard" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
+        <Route index element={<DashboardPage />} />
+      </Route>
+      <Route path="/groups" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
+        <Route index element={<AdminRoute><GroupsPage /></AdminRoute>} />
+      </Route>
+      <Route path="/projects/:id" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
+        <Route index element={<ProjectRoute />} />
+      </Route>
+
+      {/* Chat route (no AppLayout) */}
       <Route path="/projects/:id/chat" element={<PrivateRoute><ChatPage /></PrivateRoute>} />
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      
+      {/* Fallback */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
