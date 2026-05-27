@@ -29,7 +29,6 @@ async def save_upload_file(file: UploadFile, project_id: int) -> tuple[str, int]
     safe_filename = Path(file.filename).name
     filepath = project_dir / safe_filename
 
-    # Handle duplicate filenames
     counter = 1
     while filepath.exists():
         stem = Path(safe_filename).stem
@@ -57,11 +56,29 @@ async def process_and_index_document(
     db: AsyncSession,
     filename: str,
     file_size: int,
+    redact: bool = False,
 ) -> Document:
-    """Extract text/description, chunk, embed, and store in ChromaDB. Save metadata to PostgreSQL."""
+    """
+    Extract text/description, optionally redact sensitive data,
+    chunk, embed, and store in ChromaDB. Save metadata to PostgreSQL.
+    """
     ext = Path(filepath).suffix.lower()
 
     raw_docs = load_document(filepath)
+
+    # Redact sensitive data from extracted text before chunking
+    if redact:
+        from app.services.sensitive_scanner import redact_text
+        from langchain.schema import Document as LCDocument
+        redacted_docs = []
+        for doc in raw_docs:
+            clean_content = redact_text(doc.page_content)
+            redacted_docs.append(LCDocument(
+                page_content=clean_content,
+                metadata=doc.metadata,
+            ))
+        raw_docs = redacted_docs
+
     chunks = split_documents(raw_docs)
 
     if not chunks:
