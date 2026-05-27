@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
 import ProjectPage from './pages/ProjectPage'
+import ProfilePage from './pages/ProfilePage'
 import ChatPage from './pages/ChatPage'
 import GitHubCallback from './pages/GitHubCallback'
 import GroupsPage from './pages/GroupsPage'
@@ -55,6 +56,7 @@ export default function App() {
       <Route path="/app" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="groups" element={<AdminRoute><GroupsPage /></AdminRoute>} />
         <Route path="projects/:id" element={<ProjectRoute />} />
       </Route>
@@ -68,6 +70,9 @@ export default function App() {
       </Route>
       <Route path="/projects/:id" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
         <Route index element={<ProjectRoute />} />
+      </Route>
+      <Route path="/profile" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
+        <Route index element={<ProfilePage />} />
       </Route>
 
       {/* Chat route (no AppLayout) */}

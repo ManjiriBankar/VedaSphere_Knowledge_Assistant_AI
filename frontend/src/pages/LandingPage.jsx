@@ -117,10 +117,17 @@ export default function LandingPage() {
                         </div>
                         
                         <button
-                          onClick={handleDashboard}
+                          onClick={() => { setShowProfileMenu(false); navigate('/profile') }}
                           className="w-full flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:text-white hover:bg-gray-700/50 transition-colors text-sm"
                         >
                           <Settings className="h-4 w-4" />
+                          Edit Profile
+                        </button>
+                        <button
+                          onClick={handleDashboard}
+                          className="w-full flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:text-white hover:bg-gray-700/50 transition-colors text-sm"
+                        >
+                          <CheckCircle2 className="h-4 w-4" />
                           Go to Dashboard
                         </button>
                         

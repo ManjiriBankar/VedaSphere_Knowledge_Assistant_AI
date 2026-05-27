@@ -91,6 +91,15 @@ OPENAI_API_KEY=sk-...
 
 # If using Gemini
 GOOGLE_API_KEY=AIza...
+
+
+# Google Cloud Console setup for signin with google option
+Go to console.cloud.google.com
+Create a project → APIs & Services → Credentials → Create OAuth 2.0 Client ID
+Application type: Web application
+Authorized JavaScript origins: http://localhost:3000
+Authorized redirect URIs: http://localhost:3000 (not needed for popup flow but add it anyway)
+Copy the Client ID — you'll need it in .env
 ```
 
 ### 4. Create PostgreSQL database
@@ -305,3 +314,10 @@ In `.env`, set `AI_PROVIDER=gemini` and provide `GOOGLE_API_KEY` to use Gemini i
 - Use a production WSGI server: `uvicorn app.main:app --workers 4`
 - Store uploads on S3 or similar for multi-instance deployments
 - Use `alembic` for database migrations instead of `create_all`
+
+
+
+## Google OAuth 2.0 Error in db as new columns added so run -
+ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) UNIQUE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url VARCHAR(512);

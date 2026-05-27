@@ -16,13 +16,16 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(255), nullable=False)
     email = Column(String(255), unique=True, index=True, nullable=False)
-    password_hash = Column(String(255), nullable=False)
+    password_hash = Column(String(255), nullable=True)   # nullable — Google users have no password
     role = Column(Enum(UserRole), default=UserRole.user, nullable=False)
     # Profile fields
     job_title = Column(String(255), nullable=True)
     department = Column(String(255), nullable=True)
     phone = Column(String(50), nullable=True)
     bio = Column(Text, nullable=True)
+    # OAuth
+    google_id = Column(String(255), unique=True, nullable=True, index=True)
+    avatar_url = Column(String(512), nullable=True)
     github_token = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
