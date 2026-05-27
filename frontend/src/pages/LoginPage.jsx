@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { authService } from '../services/auth'
 import { Brain, Mail, Lock, Eye, EyeOff } from 'lucide-react'
+import GoogleSignInButton from '../components/GoogleSignInButton'
 import toast from 'react-hot-toast'
 
 export default function LoginPage() {
@@ -128,7 +129,16 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <p className="text-center text-sm text-gray-500 mt-6">
+            {/* Divider */}
+            <div className="flex items-center gap-3 my-5">
+              <div className="flex-1 h-px bg-gray-700/50" />
+              <span className="text-xs text-gray-500">or</span>
+              <div className="flex-1 h-px bg-gray-700/50" />
+            </div>
+
+            <GoogleSignInButton label="Sign in with Google" />
+
+            <p className="text-center text-sm text-gray-500 mt-5">
               Don't have an account?{' '}
               <Link to="/register" className="text-primary-400 hover:text-primary-300 font-medium">
                 Create one

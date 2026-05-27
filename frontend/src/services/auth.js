@@ -13,8 +13,18 @@ export const authService = {
     return data
   },
 
+  googleAuth: async (accessToken) => {
+    const { data } = await api.post('/auth/google', { access_token: accessToken })
+    return data
+  },
+
   getMe: async () => {
     const { data } = await api.get('/auth/me')
+    return data
+  },
+
+  updateProfile: async (profile) => {
+    const { data } = await api.patch('/auth/me', profile)
     return data
   },
 }

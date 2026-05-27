@@ -20,9 +20,16 @@ export default function Sidebar({ projects = [] }) {
   const navigate = useNavigate()
   const [collapsed, setCollapsed] = useState(false)
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false)
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
 
   const handleLogout = () => {
     setShowLogoutConfirm(true)
+  }
+
+  const toggleUserMenu = () => {
+    if (!collapsed) {
+      setUserMenuOpen((prev) => !prev)
+    }
   }
 
   const confirmLogout = () => {
@@ -103,8 +110,11 @@ export default function Sidebar({ projects = [] }) {
       </div>
 
       {/* User */}
-      <div className="border-t border-gray-800 p-3">
-        <div className={`flex items-center gap-3 px-2 py-2 rounded-lg ${collapsed ? 'justify-center' : ''}`}>
+      <div className="border-t border-gray-800 p-3 relative">
+        <div
+          className={`flex items-center gap-3 px-2 py-2 rounded-lg cursor-pointer ${collapsed ? 'justify-center' : ''} ${userMenuOpen ? 'bg-gray-800' : 'hover:bg-gray-800/70'}`}
+          onClick={toggleUserMenu}
+        >
           <div className="flex-shrink-0 w-8 h-8 bg-primary-700 rounded-full flex items-center justify-center">
             <User className="h-4 w-4 text-white" />
           </div>
@@ -120,7 +130,7 @@ export default function Sidebar({ projects = [] }) {
           )}
           {!collapsed && (
             <button
-              onClick={handleLogout}
+              onClick={(e) => { e.stopPropagation(); handleLogout() }}
               className="text-gray-500 hover:text-red-400 transition-colors"
               title="Logout"
             >
@@ -128,6 +138,33 @@ export default function Sidebar({ projects = [] }) {
             </button>
           )}
         </div>
+
+        {!collapsed && userMenuOpen && (
+          <div className="mt-2 space-y-2 rounded-3xl border border-gray-800 bg-gray-950/95 p-3 shadow-2xl shadow-black/30">
+            <button
+              type="button"
+              onClick={() => {
+                setUserMenuOpen(false)
+                navigate('/profile')
+              }}
+              className="w-full text-left rounded-2xl px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 transition-colors"
+            >
+              View / Update Profile
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                setUserMenuOpen(false)
+                handleLogout()
+              }}
+              className="w-full text-left rounded-2xl px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
+            >
+              Logout
+            </button>
+          </div>
+        )}
+
         {collapsed && (
           <button
             onClick={handleLogout}

@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     GITHUB_CLIENT_ID: str = ""
     GITHUB_CLIENT_SECRET: str = ""
 
+    # Google OAuth
+    GOOGLE_CLIENT_ID: str = ""
+
     @property
     def AI_PROVIDER(self) -> str:
         """Auto-detect provider from whichever API key is present. OpenAI takes priority."""

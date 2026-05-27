@@ -19,6 +19,14 @@ class UserLogin(BaseModel):
     password: str
 
 
+class UserUpdate(BaseModel):
+    name: Optional[str] = None
+    job_title: Optional[str] = None
+    department: Optional[str] = None
+    phone: Optional[str] = None
+    bio: Optional[str] = None
+
+
 class UserResponse(BaseModel):
     id: int
     name: str
@@ -28,6 +36,7 @@ class UserResponse(BaseModel):
     department: Optional[str] = None
     phone: Optional[str] = None
     bio: Optional[str] = None
+    avatar_url: Optional[str] = None
     created_at: datetime
 
     class Config:
