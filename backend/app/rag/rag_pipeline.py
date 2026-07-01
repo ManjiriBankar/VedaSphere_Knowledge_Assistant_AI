@@ -1,8 +1,9 @@
 from typing import List, Dict, Any
-from langchain.schema import Document
-from langchain.prompts import ChatPromptTemplate
+from langchain_core.documents import Document
+from langchain_core.prompts import ChatPromptTemplate
 from app.rag.vector_store import similarity_search
 from app.rag.embeddings import get_llm
+from app.rag.evaluator import evaluate_rag_response
 
 RAG_PROMPT = ChatPromptTemplate.from_template("""
 You are a helpful AI assistant for an enterprise knowledge base that includes documents and code repositories.
@@ -38,6 +39,7 @@ async def run_rag_query(project_id: int, question: str) -> Dict[str, Any]:
         return {
             "answer": "I couldn't find any relevant documents in this project. Please upload documents first.",
             "sources": [],
+            "evaluation": None,
         }
 
     # Step 2: Build context from retrieved chunks
@@ -65,6 +67,7 @@ async def run_rag_query(project_id: int, question: str) -> Dict[str, Any]:
         return {
             "answer": "The retrieved documents don't seem relevant enough to answer your question. Try rephrasing.",
             "sources": [],
+            "evaluation": None,
         }
 
     context = "\n\n---\n\n".join(context_parts)
@@ -74,7 +77,17 @@ async def run_rag_query(project_id: int, question: str) -> Dict[str, Any]:
     prompt = RAG_PROMPT.format_messages(context=context, question=question)
     response = await llm.ainvoke(prompt)
 
+    answer = response.content
+
+    # Step 4: Evaluate the RAG response (runs 3 LLM calls concurrently)
+    evaluation = await evaluate_rag_response(
+        question=question,
+        answer=answer,
+        context_chunks=context_parts,
+    )
+
     return {
-        "answer": response.content,
+        "answer": answer,
         "sources": sources,
+        "evaluation": evaluation,
     }

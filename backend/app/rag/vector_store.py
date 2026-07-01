@@ -1,6 +1,6 @@
 import chromadb
 from langchain_chroma import Chroma
-from langchain.schema import Document
+from langchain_core.documents import Document
 from typing import List, Tuple
 from app.config import settings
 from app.rag.embeddings import get_embeddings

@@ -16,7 +16,7 @@ from ..rag.document_processor import split_documents
 from ..rag.embeddings import get_embeddings
 from ..rag.vector_store import get_vector_store, add_documents_to_store
 from ..config import settings
-from langchain.schema import Document as LangchainDocument
+from langchain_core.documents import Document as LangchainDocument
 from pydantic import BaseModel
 
 router = APIRouter(prefix="/github", tags=["github"])

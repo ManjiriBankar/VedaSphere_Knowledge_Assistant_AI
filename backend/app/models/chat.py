@@ -12,7 +12,9 @@ class Chat(Base):
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     question = Column(Text, nullable=False)
     answer = Column(Text, nullable=False)
-    sources = Column(JSON, nullable=True)  # list of source document names/chunks
+    sources = Column(JSON, nullable=True)   # list of source document names/chunks
+    evaluation = Column(JSON, nullable=True) # RAG evaluation scores (context_precision,
+                                             # context_recall, answer_relevance)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     project = relationship("Project", back_populates="chats")

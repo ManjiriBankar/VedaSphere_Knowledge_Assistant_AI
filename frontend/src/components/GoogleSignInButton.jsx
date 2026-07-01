@@ -5,7 +5,9 @@ import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 
-export default function GoogleSignInButton({ label = 'Continue with Google' }) {
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
+
+function GoogleSignInButtonInner({ label }) {
   const { login } = useAuth()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
@@ -54,4 +56,9 @@ export default function GoogleSignInButton({ label = 'Continue with Google' }) {
       {loading ? 'Signing in...' : label}
     </button>
   )
+}
+
+export default function GoogleSignInButton({ label = 'Continue with Google' }) {
+  if (!GOOGLE_CLIENT_ID) return null
+  return <GoogleSignInButtonInner label={label} />
 }

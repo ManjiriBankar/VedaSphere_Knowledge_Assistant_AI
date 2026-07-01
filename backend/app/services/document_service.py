@@ -69,7 +69,7 @@ async def process_and_index_document(
     # Redact sensitive data from extracted text before chunking
     if redact:
         from app.services.sensitive_scanner import redact_text
-        from langchain.schema import Document as LCDocument
+        from langchain_core.documents import Document as LCDocument
         redacted_docs = []
         for doc in raw_docs:
             clean_content = redact_text(doc.page_content)
